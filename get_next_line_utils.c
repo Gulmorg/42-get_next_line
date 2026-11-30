@@ -6,7 +6,7 @@
 /*   By: udoganay <udoganay@student.42kocaeli.com.tr+#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 01:01:33 by udoganay          #+#    #+#             */
-/*   Updated: 2026/11/30 13:25:36 by udoganay         ###   ########.fr       */
+/*   Updated: 2026/12/01 01:34:53 by udoganay         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,7 +39,7 @@ static void	strcpy_nn_line(char *dest, const char *src, int isline)
 	}
 }
 
-char	*ft_strjoin(char const *s1, char const *s2)
+char	*ft_strjoin(char const *s1, char const *s2, int isline)
 {
 	size_t	s1len;
 	size_t	s2len;
@@ -51,30 +51,11 @@ char	*ft_strjoin(char const *s1, char const *s2)
 	s2len = 0;
 	while (s2 && s2[s2len] && s2[s2len] != '\n')
 		s2len++;
-	output = malloc(s1len + s2len + 1);
-	strcpy_nn_line(output, s1, 0);
-	strcpy_nn_line(output + s1len, s2, 0);
-	output[s1len + s2len] = '\0';
-	return (output);
-}
-
-char	*ft_strjoin_line(char const *s1, char const *s2)
-{
-	size_t	s1len;
-	size_t	s2len;
-	char	*output;
-
-	s1len = 0;
-	while (s1 && s1[s1len])
-		s1len++;
-	s2len = 0;
-	while (s2 && s2[s2len] && s2[s2len] != '\n')
-		s2len++;
-	if (s2 && s2[s2len] == '\n')
+	if (isline && s2 && s2[s2len] == '\n')
 		s2len++;
 	output = malloc(s1len + s2len + 1);
-	strcpy_nn_line(output, s1, 1);
-	strcpy_nn_line(output + s1len, s2, 1);
+	strcpy_nn_line(output, s1, isline);
+	strcpy_nn_line(output + s1len, s2, isline);
 	output[s1len + s2len] = '\0';
 	return (output);
 }
@@ -91,7 +72,7 @@ char	*ft_strchr(char *str, char c)
 	}
 	if (c == '\0')
 		return (str);
-	return ((void *) 0);
+	return (NULL);
 }
 
 void	*ft_calloc(size_t count, size_t size)
@@ -108,5 +89,5 @@ void	*ft_calloc(size_t count, size_t size)
 		ptr[i] = 0;
 		i++;
 	}
-	return ((void *) ptr);
+	return (NULL);
 }
