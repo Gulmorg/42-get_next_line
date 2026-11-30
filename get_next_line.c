@@ -6,7 +6,7 @@
 /*   By: udoganay <udoganay@student.42kocaeli.com.tr+#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 00:58:29 by udoganay          #+#    #+#             */
-/*   Updated: 2026/11/30 13:01:31 by udoganay         ###   ########.fr       */
+/*   Updated: 2026/11/30 13:25:36 by udoganay         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,23 +31,18 @@ static char	*read_step(int fd, char *buffer)
 
 char	*get_next_line(int fd)
 {
-	static char	*read_lines;
+	static char	*all_lines;
 	char		*buffer;
 	char		*line;
 
-	read_lines = ft_strchr(read_lines, '\n');
-	if (read_lines)
-	{
-		line = strjoin_line(line, read_lines);
-		return (line);
-	}
+	
 	buffer = ft_calloc(BUFFER_SIZE + 1, sizeof(char));
 	buffer = read_step(fd, buffer);
-	read_lines = strjoin_line(read_lines, buffer);
+	all_lines = ft_strjoin(all_lines, buffer);
 	while (!ft_strchr(buffer, '\n'))
 	{
 		buffer = read_step(fd, buffer);
-		read_lines = strjoin_line(read_lines, buffer);
+		all_lines = ft_strjoin_line(all_lines, buffer);
 	}
-	return (read_lines);
+	return (all_lines);
 }

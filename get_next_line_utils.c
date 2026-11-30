@@ -6,7 +6,7 @@
 /*   By: udoganay <udoganay@student.42kocaeli.com.tr+#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 01:01:33 by udoganay          #+#    #+#             */
-/*   Updated: 2026/11/30 13:14:53 by udoganay         ###   ########.fr       */
+/*   Updated: 2026/11/30 13:25:36 by udoganay         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -58,7 +58,7 @@ char	*ft_strjoin(char const *s1, char const *s2)
 	return (output);
 }
 
-char	*strjoin_line(char const *s1, char const *s2)
+char	*ft_strjoin_line(char const *s1, char const *s2)
 {
 	size_t	s1len;
 	size_t	s2len;
