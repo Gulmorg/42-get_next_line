@@ -6,7 +6,7 @@
 /*   By: udoganay <udoganay@student.42kocaeli.com.tr+#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 00:58:29 by udoganay          #+#    #+#             */
-/*   Updated: 2026/12/01 22:28:08 by udoganay         ###   ########.fr       */
+/*   Updated: 2026/12/02 01:42:23 by udoganay         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,13 +34,9 @@ char	*ft_strjoin(char *s1, char *s2)
 	long	s2len;
 	char	*output;
 
-	s1len = 0;
-	while (s1 && s1[s1len])
-		s1len++;
-	s2len = 0;
-	while (s2 && s2[s2len])
-		s2len++;
-	output = malloc(s1len + s2len + 1);
+	s1len = ft_strlen_term(s1, 0);
+	s2len = ft_strlen_term(s2, 0);
+	output = ft_calloc(s1len + s2len + 1, sizeof(char));
 	i = -1;
 	while (s1 && s1[++i])
 		output[i] = s1[i];
@@ -54,13 +50,13 @@ char	*ft_strjoin(char *s1, char *s2)
 
 char	*extract_line(char **str)
 {
-	int	i;
+	size_t	len;
+	size_t	i;
 	char	*output;
+	char	*tmp;
 
-	i = 0;
-	while ((*str)[i] && (*str)[i] != '\n')
-		i++;
-	output = malloc(i + 1);
+	len = ft_strlen_term(*str, '\n');
+	output = ft_calloc(len + 1, sizeof(char));
 	if (output == NULL)
 		return (NULL);
 	i = 0;
@@ -70,17 +66,21 @@ char	*extract_line(char **str)
 		i++;
 	}
 	output[i] = '\n';
-	
+	len = ft_strlen_term(*str, 0);
+	tmp = ft_calloc(len - i + 1, sizeof(char));
+	ft_strlcpy(tmp, *str, len - i + 1);
+	free(*str);
+	*str = tmp;
 	return (output);
 }
 
 char	*get_next_line(int fd)
 {
-	static char		*line_buffer;
-	char	buffer[BUFFER_SIZE];
-	char	*line;
+	static char	*line_buffer;
+	char		buffer[BUFFER_SIZE];
+	char		*line;
 
-	line_buffer = malloc(1);
+	line_buffer = ft_calloc(1, 1);
 	while (!contains_nl(line_buffer))
 	{
 		read(fd, buffer, BUFFER_SIZE);
