@@ -6,7 +6,7 @@
 /*   By: udoganay <udoganay@student.42kocaeli.com.tr+#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 00:58:29 by udoganay          #+#    #+#             */
-/*   Updated: 2026/12/02 01:42:23 by udoganay         ###   ########.fr       */
+/*   Updated: 2026/12/03 02:13:02 by udoganay         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,7 +27,7 @@ static int	contains_nl(char *str)
 	return (0);
 }
 
-char	*ft_strjoin(char *s1, char *s2)
+static char	*ft_strjoin(char *s1, char *s2)
 {
 	long	i;
 	long	s1len;
@@ -38,54 +38,75 @@ char	*ft_strjoin(char *s1, char *s2)
 	s2len = ft_strlen_term(s2, 0);
 	output = ft_calloc(s1len + s2len + 1, sizeof(char));
 	i = -1;
-	while (s1 && s1[++i])
+	while (s1 && s1[++i] && s2[i] != '\003')
 		output[i] = s1[i];
 	i = -1;
-	while (s2 && s2[++i])
+	while (s2 && s2[++i] && s2[i] != '\003')
 		output[i + s1len] = s2[i];
 	output[s1len + s2len] = '\0';
 	free(s1);
 	return (output);
 }
 
-char	*extract_line(char **str)
+static char	*extract_line(char **line, char *line_buffer)
 {
 	size_t	len;
 	size_t	i;
-	char	*output;
 	char	*tmp;
 
-	len = ft_strlen_term(*str, '\n');
-	output = ft_calloc(len + 1, sizeof(char));
-	if (output == NULL)
+	len = ft_strlen_term(line_buffer, '\n');
+	(*line) = ft_calloc(len + 1, sizeof(char));
+	if ((*line) == NULL)
 		return (NULL);
 	i = 0;
-	while ((*str)[i] && (*str)[i] != '\n')
+	while (line_buffer[i] && line_buffer[i] != '\n')
 	{
-		output[i] = (*str)[i];
+		(*line)[i] = line_buffer[i];
 		i++;
 	}
-	output[i] = '\n';
-	len = ft_strlen_term(*str, 0);
-	tmp = ft_calloc(len - i + 1, sizeof(char));
-	ft_strlcpy(tmp, *str, len - i + 1);
-	free(*str);
-	*str = tmp;
-	return (output);
+	(*line)[i] = '\n';
+	len = ft_strlen_term(line_buffer, 0);
+	tmp = ft_strdup(line_buffer + i + 1);
+	free(line_buffer);
+	line_buffer = tmp;
+	return (line_buffer);
+}
+
+static void	str_filter(char *output, const char *str, char filter)
+{
+	long	i;
+	long	o;
+
+	i = 0;
+	o = 0;
+	while (str[i] && i < BUFFER_SIZE)
+	{
+		if (str[i] != filter)
+		{
+			output[o] = str[i];
+			o++;
+		}
+		i++;
+	}
+	output[o] = 0;
 }
 
 char	*get_next_line(int fd)
 {
 	static char	*line_buffer;
+	char		*temp_buffer;
 	char		buffer[BUFFER_SIZE];
 	char		*line;
 
-	line_buffer = ft_calloc(1, 1);
-	while (!contains_nl(line_buffer))
+	if (!line_buffer)
+		line_buffer = ft_calloc(1, 1);
+	while (!contains_nl(line_buffer) && read(fd, buffer, BUFFER_SIZE))
 	{
-		read(fd, buffer, BUFFER_SIZE);
-		line_buffer = ft_strjoin(line_buffer, buffer);
+		temp_buffer = ft_calloc(BUFFER_SIZE + 1, sizeof(char));
+		str_filter(temp_buffer, buffer, '\003');
+		line_buffer = ft_strjoin(line_buffer, temp_buffer);
+		free(temp_buffer);
 	}
-	line = extract_line(&line_buffer);
+	line_buffer = extract_line(&line, line_buffer);
 	return (line);
 }

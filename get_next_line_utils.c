@@ -6,7 +6,7 @@
 /*   By: udoganay <udoganay@student.42kocaeli.com.tr+#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 01:01:33 by udoganay          #+#    #+#             */
-/*   Updated: 2026/12/02 01:49:52 by udoganay         ###   ########.fr       */
+/*   Updated: 2026/12/03 01:17:53 by udoganay         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,7 +19,7 @@ size_t	ft_strlen_term(char *str, char terminator)
 	if (str == NULL)
 		return (0);
 	i = 0;
-	while (str[i] && str[i] != terminator)
+	while (str[i] && str[i] != '\003' && str[i] != terminator)
 		i++;
 	return (i);
 }
@@ -59,6 +59,23 @@ size_t	ft_strlcpy(char *dest, char *src, size_t size)
 	if (size)
 		dest[i] = '\0';
 	return (srclen);
+}
+
+char	*ft_strdup(char *s)
+{
+	int		srclen;
+	char	*dest;
+
+	if (!s)
+		return (NULL);
+	srclen = 0;
+	while (s[srclen])
+		srclen++;
+	dest = ft_calloc(srclen + 1, sizeof(char));
+	if (dest == NULL)
+		return (NULL);
+	ft_strlcpy(dest, s, srclen + 1);
+	return (dest);
 }
 
 void	*ft_memmove(void *d, const void *s, size_t n)
