@@ -6,7 +6,7 @@
 /*   By: udoganay <udoganay@student.42kocaeli.com.tr+#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 01:01:33 by udoganay          #+#    #+#             */
-/*   Updated: 2026/12/04 02:13:14 by udoganay         ###   ########.fr       */
+/*   Updated: 2026/12/04 02:14:47 by udoganay         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,17 +40,17 @@ void	ft_bzero(void *s, size_t n)
 
 void	*ft_calloc(size_t nmemb, size_t size)
 {
-	char	*o;
+	void	*o;
 
 	if (nmemb == 0 || size == 0)
-		return (malloc(0));
-	if (nmemb >= 0x7fffffff || size >= 0x7fffffff)
+		return (malloc(1));
+	if (__SIZE_MAX__ / nmemb < size)
 		return (NULL);
 	o = malloc(nmemb * size);
 	if (o == NULL)
 		return (NULL);
 	ft_bzero(o, nmemb * size);
-	return ((void *)o);
+	return (o);
 }
 
 char	*ft_strdup(char *s)
