@@ -6,7 +6,7 @@
 /*   By: udoganay <udoganay@student.42kocaeli.com.tr+#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 01:01:33 by udoganay          #+#    #+#             */
-/*   Updated: 2026/12/03 21:09:49 by udoganay         ###   ########.fr       */
+/*   Updated: 2026/12/03 22:55:18 by udoganay         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,7 +41,6 @@ size_t	ft_strlen_term(char *str, char terminator)
 void	*ft_calloc(size_t nmemb, size_t size)
 {
 	char	*o;
-	size_t	i;
 
 	if (nmemb == 0 || size == 0)
 		return (malloc(0));
