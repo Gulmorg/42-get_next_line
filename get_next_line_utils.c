@@ -6,7 +6,7 @@
 /*   By: udoganay <udoganay@student.42kocaeli.com.tr+#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 01:01:33 by udoganay          #+#    #+#             */
-/*   Updated: 2026/12/03 23:15:56 by udoganay         ###   ########.fr       */
+/*   Updated: 2026/12/04 00:27:17 by udoganay         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -89,12 +89,13 @@ char	*ft_strjoin(char *s1, char *s2)
 	s2len = ft_strlen_term(s2, 0);
 	output = ft_calloc(s1len + s2len + 1, sizeof(char));
 	i = -1;
-	while (s1 && s1[++i] && s2[i] != '\003' && s2[i] != '\004')
+	while (s1 && s1[++i])
 		output[i] = s1[i];
 	i = -1;
-	while (s2 && s2[++i] && s2[i] != '\003' && s2[i] != '\004')
+	while (s2 && s2[++i])
 		output[i + s1len] = s2[i];
 	output[s1len + s2len] = '\0';
-	free(s1);
+	if (s1)
+		free(s1);
 	return (output);
 }
