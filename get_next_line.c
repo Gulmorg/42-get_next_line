@@ -6,7 +6,7 @@
 /*   By: udoganay <udoganay@student.42kocaeli.com.tr+#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 00:58:29 by udoganay          #+#    #+#             */
-/*   Updated: 2026/12/04 00:27:59 by udoganay         ###   ########.fr       */
+/*   Updated: 2026/12/04 00:32:15 by udoganay         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -83,7 +83,6 @@ char	*get_next_line(int fd)
 	read_result = 1;
 	while (!contains_nl(line_buffer) && read_result)
 	{
-		ft_bzero(filtered, BUFFER_SIZE + 1);
 		read_result = read(fd, buffer, BUFFER_SIZE);
 		if (read_result == -1)
 			return (NULL);
