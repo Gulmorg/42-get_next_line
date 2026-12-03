@@ -6,11 +6,25 @@
 /*   By: udoganay <udoganay@student.42kocaeli.com.tr+#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 01:01:33 by udoganay          #+#    #+#             */
-/*   Updated: 2026/12/03 01:17:53 by udoganay         ###   ########.fr       */
+/*   Updated: 2026/12/03 21:09:49 by udoganay         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include <stdlib.h>
+
+void	ft_bzero(void *s, size_t n)
+{
+	char	*tmp;
+	size_t	i;
+
+	tmp = (char *) s;
+	i = 0;
+	while (i < n)
+	{
+		tmp[i] = 0;
+		i++;
+	}
+}
 
 size_t	ft_strlen_term(char *str, char terminator)
 {
@@ -36,35 +50,15 @@ void	*ft_calloc(size_t nmemb, size_t size)
 	o = malloc(nmemb * size);
 	if (o == NULL)
 		return (NULL);
-	i = 0;
-	while (i < nmemb * size)
-		o[i++] = 0;
+	ft_bzero(o, nmemb * size);
 	return ((void *)o);
-}
-
-size_t	ft_strlcpy(char *dest, char *src, size_t size)
-{
-	size_t	srclen;
-	size_t	i;
-
-	srclen = ft_strlen_term(src, 0);
-	if (size == 0)
-		return (srclen);
-	i = 0;
-	while (i < size - 1 && src[i])
-	{
-		dest[i] = src[i];
-		i++;
-	}
-	if (size)
-		dest[i] = '\0';
-	return (srclen);
 }
 
 char	*ft_strdup(char *s)
 {
 	int		srclen;
 	char	*dest;
+	int		i;
 
 	if (!s)
 		return (NULL);
@@ -74,7 +68,14 @@ char	*ft_strdup(char *s)
 	dest = ft_calloc(srclen + 1, sizeof(char));
 	if (dest == NULL)
 		return (NULL);
-	ft_strlcpy(dest, s, srclen + 1);
+	srclen = ft_strlen_term(s, 0);
+	i = 0;
+	while (i < srclen && s[i])
+	{
+		dest[i] = s[i];
+		i++;
+	}
+	dest[i] = '\0';
 	return (dest);
 }
 

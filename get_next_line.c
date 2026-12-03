@@ -6,7 +6,7 @@
 /*   By: udoganay <udoganay@student.42kocaeli.com.tr+#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 00:58:29 by udoganay          #+#    #+#             */
-/*   Updated: 2026/12/03 02:13:02 by udoganay         ###   ########.fr       */
+/*   Updated: 2026/12/03 21:05:25 by udoganay         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -55,7 +55,7 @@ static char	*extract_line(char **line, char *line_buffer)
 	char	*tmp;
 
 	len = ft_strlen_term(line_buffer, '\n');
-	(*line) = ft_calloc(len + 1, sizeof(char));
+	(*line) = ft_calloc(len + 2, sizeof(char));
 	if ((*line) == NULL)
 		return (NULL);
 	i = 0;
@@ -65,6 +65,7 @@ static char	*extract_line(char **line, char *line_buffer)
 		i++;
 	}
 	(*line)[i] = '\n';
+	(*line)[i + 1] = 0;
 	len = ft_strlen_term(line_buffer, 0);
 	tmp = ft_strdup(line_buffer + i + 1);
 	free(line_buffer);
@@ -100,6 +101,7 @@ char	*get_next_line(int fd)
 
 	if (!line_buffer)
 		line_buffer = ft_calloc(1, 1);
+	
 	while (!contains_nl(line_buffer) && read(fd, buffer, BUFFER_SIZE))
 	{
 		temp_buffer = ft_calloc(BUFFER_SIZE + 1, sizeof(char));
