@@ -6,7 +6,7 @@
 /*   By: udoganay <udoganay@student.42kocaeli.com.tr+#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 00:58:29 by udoganay          #+#    #+#             */
-/*   Updated: 2026/12/04 01:38:08 by udoganay         ###   ########.fr       */
+/*   Updated: 2026/12/04 02:12:07 by udoganay         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,7 +34,7 @@ static char	*extract_line(char **line, char *line_buffer)
 	char	*tmp;
 
 	len = ft_strlen_term(line_buffer, '\n');
-	(*line) = ft_calloc(len + 2, sizeof(char));
+	(*line) = ft_calloc(len + 1, sizeof(char));
 	if ((*line) == NULL)
 		return (NULL);
 	i = 0;
@@ -45,7 +45,7 @@ static char	*extract_line(char **line, char *line_buffer)
 	}
 	(*line)[i] = '\n';
 	(*line)[i + 1] = 0;
-	len = ft_strlen_term(line_buffer, 0);
+	len = ft_strlen_term(line_buffer, '\n');
 	tmp = ft_strdup(line_buffer + i + 1);
 	free(line_buffer);
 	line_buffer = tmp;
@@ -92,6 +92,7 @@ char	*get_next_line(int fd)
 	line_buffer[fd] = extract_line(&line, line_buffer[fd]);
 	if (line[0] == '\n')
 	{
+		write(2, "****************************FREED LAST BUFFER*****************************\n", 75);
 		free(line_buffer[fd]);
 		return (NULL);
 	}

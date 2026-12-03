@@ -6,11 +6,23 @@
 /*   By: udoganay <udoganay@student.42kocaeli.com.tr+#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 01:01:33 by udoganay          #+#    #+#             */
-/*   Updated: 2026/12/04 00:27:17 by udoganay         ###   ########.fr       */
+/*   Updated: 2026/12/04 02:13:14 by udoganay         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include <stdlib.h>
+
+size_t	ft_strlen_term(char *str, char terminator)
+{
+	size_t	i;
+
+	if (str == NULL)
+		return (0);
+	i = 0;
+	while (str[i] && str[i] != terminator)
+		i++;
+	return (i);
+}
 
 void	ft_bzero(void *s, size_t n)
 {
@@ -24,18 +36,6 @@ void	ft_bzero(void *s, size_t n)
 		tmp[i] = 0;
 		i++;
 	}
-}
-
-size_t	ft_strlen_term(char *str, char terminator)
-{
-	size_t	i;
-
-	if (str == NULL)
-		return (0);
-	i = 0;
-	while (str[i] && str[i] != '\003' && str[i] != terminator)
-		i++;
-	return (i);
 }
 
 void	*ft_calloc(size_t nmemb, size_t size)
