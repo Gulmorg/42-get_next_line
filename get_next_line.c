@@ -6,7 +6,7 @@
 /*   By: udoganay <udoganay@student.42kocaeli.com.tr+#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 00:58:29 by udoganay          #+#    #+#             */
-/*   Updated: 2026/12/04 00:32:15 by udoganay         ###   ########.fr       */
+/*   Updated: 2026/12/04 01:38:08 by udoganay         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -73,7 +73,7 @@ static void	str_filter(char *output, const char *str, char filter)
 
 char	*get_next_line(int fd)
 {
-	static char	*line_buffer;
+	static char	*line_buffer[1024];
 	char		buffer[BUFFER_SIZE];
 	char		filtered[BUFFER_SIZE + 1];
 	char		*line;
@@ -81,16 +81,19 @@ char	*get_next_line(int fd)
 
 	ft_bzero(buffer, BUFFER_SIZE);
 	read_result = 1;
-	while (!contains_nl(line_buffer) && read_result)
+	while (!contains_nl(line_buffer[fd]) && read_result)
 	{
 		read_result = read(fd, buffer, BUFFER_SIZE);
 		if (read_result == -1)
 			return (NULL);
 		str_filter(filtered, buffer, '\003');
-		line_buffer = ft_strjoin(line_buffer, filtered);
+		line_buffer[fd] = ft_strjoin(line_buffer[fd], filtered);
 	}
-	line_buffer = extract_line(&line, line_buffer);
+	line_buffer[fd] = extract_line(&line, line_buffer[fd]);
 	if (line[0] == '\n')
+	{
+		free(line_buffer[fd]);
 		return (NULL);
+	}
 	return (line);
 }
