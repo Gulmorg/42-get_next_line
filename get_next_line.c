@@ -6,7 +6,7 @@
 /*   By: udoganay <udoganay@student.42kocaeli.com.tr+#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 00:58:29 by udoganay          #+#    #+#             */
-/*   Updated: 2026/12/03 22:54:20 by udoganay         ###   ########.fr       */
+/*   Updated: 2026/12/03 23:21:23 by udoganay         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,26 +27,6 @@ static int	contains_nl(char *str)
 	return (0);
 }
 
-static char	*ft_strjoin(char *s1, char *s2)
-{
-	long	i;
-	long	s1len;
-	long	s2len;
-	char	*output;
-
-	s1len = ft_strlen_term(s1, 0);
-	s2len = ft_strlen_term(s2, 0);
-	output = ft_calloc(s1len + s2len + 1, sizeof(char));
-	i = -1;
-	while (s1 && s1[++i] && s2[i] != '\003')
-		output[i] = s1[i];
-	i = -1;
-	while (s2 && s2[++i] && s2[i] != '\003')
-		output[i + s1len] = s2[i];
-	output[s1len + s2len] = '\0';
-	free(s1);
-	return (output);
-}
 
 static char	*extract_line(char **line, char *line_buffer)
 {
@@ -100,15 +80,23 @@ char	*get_next_line(int fd)
 	char		*line;
 
 	if (!line_buffer)
+	{
 		line_buffer = ft_calloc(1, 1);
+		if (!line_buffer)
+			return (NULL);
+	}
 	ft_bzero(buffer, BUFFER_SIZE);
 	while (!contains_nl(line_buffer) && read(fd, buffer, BUFFER_SIZE))
 	{
 		temp_buffer = ft_calloc(BUFFER_SIZE + 1, sizeof(char));
+		if (!temp_buffer)
+			return (NULL);
 		str_filter(temp_buffer, buffer, '\003');
 		line_buffer = ft_strjoin(line_buffer, temp_buffer);
 		free(temp_buffer);
 	}
 	line_buffer = extract_line(&line, line_buffer);
+	if (line[0] == '\n')
+		return (NULL);
 	return (line);
 }
