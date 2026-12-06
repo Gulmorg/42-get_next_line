@@ -6,15 +6,13 @@
 /*   By: udoganay <udoganay@student.42kocaeli.com.tr+#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 00:58:29 by udoganay          #+#    #+#             */
-/*   Updated: 2026/12/06 05:48:46 by udoganay         ###   ########.fr       */
+/*   Updated: 2026/12/06 05:54:45 by udoganay         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "get_next_line.h"
 #include <unistd.h>
 #include <stdlib.h>
-
-#include <stdio.h>
 
 static int	contains_nl(char *str)
 {
@@ -67,7 +65,7 @@ static char	*str_filter(char *output, const char *str, char filter)
 		i++;
 	}
 	output[o] = 0;
-	return(output);
+	return (output);
 }
 
 static void	free_lines(char	*s1, char *s2)
@@ -80,7 +78,7 @@ static void	free_lines(char	*s1, char *s2)
 
 char	*get_next_line(int fd)
 {
-	static char	*line_buffer[1024];
+	static char	*ln_buf[1024];
 	char		*line;
 	char		buffer[BUFFER_SIZE];
 	char		filter[BUFFER_SIZE + 1];
@@ -88,20 +86,20 @@ char	*get_next_line(int fd)
 
 	ft_bzero(buffer, BUFFER_SIZE);
 	read_result = 1;
-	while (!contains_nl(line_buffer[fd]) && read_result)
+	while (!contains_nl(ln_buf[fd]) && read_result)
 	{
 		read_result = read(fd, buffer, BUFFER_SIZE);
 		if (read_result == -1)
 		{
-			free_lines(line_buffer[fd], NULL);
+			free_lines(ln_buf[fd], NULL);
 			return (NULL);
 		}
-		line_buffer[fd] = ft_strjoin(line_buffer[fd], str_filter(filter, buffer, '\003'));
+		ln_buf[fd] = ft_strjoin(ln_buf[fd], str_filter(filter, buffer, 3));
 	}
-	line_buffer[fd] = extract_line(&line, line_buffer[fd]);
+	ln_buf[fd] = extract_line(&line, ln_buf[fd]);
 	if (line[0] == 0)
 	{
-		free_lines(line_buffer[fd], line);
+		free_lines(ln_buf[fd], line);
 		return (NULL);
 	}
 	return (line);
