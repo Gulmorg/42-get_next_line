@@ -1,4 +1,5 @@
 main.c
 *.out
 app
-test.txt
+*.txt
+*.sh

@@ -6,7 +6,7 @@
 /*   By: udoganay <udoganay@student.42kocaeli.com.tr+#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 00:58:29 by udoganay          #+#    #+#             */
-/*   Updated: 2026/12/04 02:12:07 by udoganay         ###   ########.fr       */
+/*   Updated: 2026/12/06 05:48:46 by udoganay         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,21 +38,19 @@ static char	*extract_line(char **line, char *line_buffer)
 	if ((*line) == NULL)
 		return (NULL);
 	i = 0;
-	while (line_buffer[i] && line_buffer[i] != '\n')
+	while (i < len)
 	{
 		(*line)[i] = line_buffer[i];
 		i++;
 	}
-	(*line)[i] = '\n';
-	(*line)[i + 1] = 0;
-	len = ft_strlen_term(line_buffer, '\n');
-	tmp = ft_strdup(line_buffer + i + 1);
+	(*line)[i] = 0;
+	tmp = ft_strdup(line_buffer + i);
 	free(line_buffer);
 	line_buffer = tmp;
 	return (line_buffer);
 }
 
-static void	str_filter(char *output, const char *str, char filter)
+static char	*str_filter(char *output, const char *str, char filter)
 {
 	long	i;
 	long	o;
@@ -69,14 +67,23 @@ static void	str_filter(char *output, const char *str, char filter)
 		i++;
 	}
 	output[o] = 0;
+	return(output);
+}
+
+static void	free_lines(char	*s1, char *s2)
+{
+	if (s1)
+		free(s1);
+	if (s2)
+		free(s2);
 }
 
 char	*get_next_line(int fd)
 {
 	static char	*line_buffer[1024];
-	char		buffer[BUFFER_SIZE];
-	char		filtered[BUFFER_SIZE + 1];
 	char		*line;
+	char		buffer[BUFFER_SIZE];
+	char		filter[BUFFER_SIZE + 1];
 	ssize_t		read_result;
 
 	ft_bzero(buffer, BUFFER_SIZE);
@@ -85,15 +92,16 @@ char	*get_next_line(int fd)
 	{
 		read_result = read(fd, buffer, BUFFER_SIZE);
 		if (read_result == -1)
+		{
+			free_lines(line_buffer[fd], NULL);
 			return (NULL);
-		str_filter(filtered, buffer, '\003');
-		line_buffer[fd] = ft_strjoin(line_buffer[fd], filtered);
+		}
+		line_buffer[fd] = ft_strjoin(line_buffer[fd], str_filter(filter, buffer, '\003'));
 	}
 	line_buffer[fd] = extract_line(&line, line_buffer[fd]);
-	if (line[0] == '\n')
+	if (line[0] == 0)
 	{
-		write(2, "****************************FREED LAST BUFFER*****************************\n", 75);
-		free(line_buffer[fd]);
+		free_lines(line_buffer[fd], line);
 		return (NULL);
 	}
 	return (line);
