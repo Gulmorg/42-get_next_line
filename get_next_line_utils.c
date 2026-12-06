@@ -6,7 +6,7 @@
 /*   By: udoganay <udoganay@student.42kocaeli.com.tr+#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 01:01:33 by udoganay          #+#    #+#             */
-/*   Updated: 2026/12/04 02:14:47 by udoganay         ###   ########.fr       */
+/*   Updated: 2026/12/06 05:22:19 by udoganay         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,6 +20,8 @@ size_t	ft_strlen_term(char *str, char terminator)
 		return (0);
 	i = 0;
 	while (str[i] && str[i] != terminator)
+		i++;
+	if (str[i] && str[i] == terminator)
 		i++;
 	return (i);
 }
@@ -61,15 +63,12 @@ char	*ft_strdup(char *s)
 
 	if (!s)
 		return (NULL);
-	srclen = 0;
-	while (s[srclen])
-		srclen++;
+	srclen = ft_strlen_term(s, -1);
 	dest = ft_calloc(srclen + 1, sizeof(char));
-	if (dest == NULL)
+	if (!dest)
 		return (NULL);
-	srclen = ft_strlen_term(s, 0);
 	i = 0;
-	while (i < srclen && s[i])
+	while (i < srclen)
 	{
 		dest[i] = s[i];
 		i++;
@@ -85,8 +84,8 @@ char	*ft_strjoin(char *s1, char *s2)
 	long	s2len;
 	char	*output;
 
-	s1len = ft_strlen_term(s1, 0);
-	s2len = ft_strlen_term(s2, 0);
+	s1len = ft_strlen_term(s1, -1);
+	s2len = ft_strlen_term(s2, -1);
 	output = ft_calloc(s1len + s2len + 1, sizeof(char));
 	i = -1;
 	while (s1 && s1[++i])
