@@ -6,7 +6,7 @@
 /*   By: udoganay <udoganay@student.42kocaeli.com.tr+#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 00:58:29 by udoganay          #+#    #+#             */
-/*   Updated: 2026/12/08 16:02:46 by udoganay         ###   ########.fr       */
+/*   Updated: 2026/12/08 16:49:43 by udoganay         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -89,9 +89,14 @@ char	*get_next_line(int fd)
 			return (NULL);
 		}
 		ln_buf[fd] = ft_strjoin(ln_buf[fd], str_trun(filter, buffer, read_len));
+		if (ln_buf[fd] == NULL)
+		{
+			free_lines(ln_buf[fd], NULL);
+			return (NULL);
+		}
 	}
 	ln_buf[fd] = extract_line(&line, ln_buf[fd]);
-	if (line[0] == 0)
+	if (line[0] == 0 || ln_buf[fd] == NULL)
 	{
 		free_lines(ln_buf[fd], line);
 		return (NULL);
