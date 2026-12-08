@@ -3,3 +3,4 @@ main.c
 app
 *.txt
 *.sh
+gnl_tester

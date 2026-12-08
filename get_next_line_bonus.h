@@ -1,28 +1,21 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   get_next_line.h                                    :+:      :+:    :+:   */
+/*   get_next_line_bonus.h                              :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: udoganay <udoganay@student.42kocaeli.com.tr+#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 00:57:44 by udoganay          #+#    #+#             */
-/*   Updated: 2026/12/06 05:58:17 by udoganay         ###   ########.fr       */
+/*   Updated: 2026/12/08 13:49:33 by udoganay         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#ifndef GET_NEXT_LINE_H
-# define GET_NEXT_LINE_H
+#ifndef GET_NEXT_LINE_BONUS_H
+# define GET_NEXT_LINE_BONUS_H
 # ifndef BUFFER_SIZE
 #  define BUFFER_SIZE 5
 # endif
 # include <stddef.h>
-
-typedef struct s_reader
-{
-	int		fd;
-	char	*buffer;
-	size_t	overflow;
-}	t_reader;
 
 char	*get_next_line(int fd);
 void	ft_bzero(void *s, size_t n);
