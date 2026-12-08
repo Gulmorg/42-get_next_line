@@ -6,7 +6,7 @@
 /*   By: udoganay <udoganay@student.42kocaeli.com.tr+#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 00:58:29 by udoganay          #+#    #+#             */
-/*   Updated: 2026/12/06 05:54:45 by udoganay         ###   ########.fr       */
+/*   Updated: 2026/12/08 14:25:58 by udoganay         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,23 +48,17 @@ static char	*extract_line(char **line, char *line_buffer)
 	return (line_buffer);
 }
 
-static char	*str_filter(char *output, const char *str, char filter)
+static char	*str_trun(char *output, const char *str, ssize_t len)
 {
 	long	i;
-	long	o;
 
 	i = 0;
-	o = 0;
-	while (str[i] && i < BUFFER_SIZE)
+	while (i < len)
 	{
-		if (str[i] != filter)
-		{
-			output[o] = str[i];
-			o++;
-		}
+		output[i] = str[i];
 		i++;
 	}
-	output[o] = 0;
+	output[i] = 0;
 	return (output);
 }
 
@@ -94,7 +88,7 @@ char	*get_next_line(int fd)
 			free_lines(ln_buf[fd], NULL);
 			return (NULL);
 		}
-		ln_buf[fd] = ft_strjoin(ln_buf[fd], str_filter(filter, buffer, 3));
+		ln_buf[fd] = ft_strjoin(ln_buf[fd], str_trun(filter, buffer, read_result));
 	}
 	ln_buf[fd] = extract_line(&line, ln_buf[fd]);
 	if (line[0] == 0)
