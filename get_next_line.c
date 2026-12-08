@@ -6,7 +6,7 @@
 /*   By: udoganay <udoganay@student.42kocaeli.com.tr+#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 00:58:29 by udoganay          #+#    #+#             */
-/*   Updated: 2026/12/08 16:49:43 by udoganay         ###   ########.fr       */
+/*   Updated: 2026/12/08 16:56:11 by udoganay         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -73,33 +73,28 @@ static void	free_lines(char	*s1, char *s2)
 char	*get_next_line(int fd)
 {
 	static char	*ln_buf[1024];
-	char		*line;
-	char		buffer[BUFFER_SIZE];
-	char		filter[BUFFER_SIZE + 1];
-	ssize_t		read_len;
+	t_bfrinf	bfrinf;
 
-	ft_bzero(buffer, BUFFER_SIZE);
-	read_len = 1;
-	while (!contains_nl(ln_buf[fd]) && read_len)
+	ft_bzero(bfrinf.buffer, BUFFER_SIZE);
+	bfrinf.read_len = 1;
+	while (!contains_nl(ln_buf[fd]) && bfrinf.read_len)
 	{
-		read_len = read(fd, buffer, BUFFER_SIZE);
-		if (read_len == -1)
+		bfrinf.read_len = read(fd, bfrinf.buffer, BUFFER_SIZE);
+		if (bfrinf.read_len == -1)
 		{
 			free_lines(ln_buf[fd], NULL);
 			return (NULL);
 		}
-		ln_buf[fd] = ft_strjoin(ln_buf[fd], str_trun(filter, buffer, read_len));
+		str_trun(bfrinf.filter, bfrinf.buffer, bfrinf.read_len);
+		ln_buf[fd] = ft_strjoin(ln_buf[fd], bfrinf.filter);
 		if (ln_buf[fd] == NULL)
-		{
-			free_lines(ln_buf[fd], NULL);
 			return (NULL);
-		}
 	}
-	ln_buf[fd] = extract_line(&line, ln_buf[fd]);
-	if (line[0] == 0 || ln_buf[fd] == NULL)
+	ln_buf[fd] = extract_line(&bfrinf.line, ln_buf[fd]);
+	if (bfrinf.line[0] == 0 || ln_buf[fd] == NULL)
 	{
-		free_lines(ln_buf[fd], line);
+		free_lines(ln_buf[fd], bfrinf.line);
 		return (NULL);
 	}
-	return (line);
+	return (bfrinf.line);
 }
