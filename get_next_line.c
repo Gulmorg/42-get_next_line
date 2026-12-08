@@ -6,7 +6,7 @@
 /*   By: udoganay <udoganay@student.42kocaeli.com.tr+#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 00:58:29 by udoganay          #+#    #+#             */
-/*   Updated: 2026/12/08 14:25:58 by udoganay         ###   ########.fr       */
+/*   Updated: 2026/12/08 16:02:46 by udoganay         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -76,19 +76,19 @@ char	*get_next_line(int fd)
 	char		*line;
 	char		buffer[BUFFER_SIZE];
 	char		filter[BUFFER_SIZE + 1];
-	ssize_t		read_result;
+	ssize_t		read_len;
 
 	ft_bzero(buffer, BUFFER_SIZE);
-	read_result = 1;
-	while (!contains_nl(ln_buf[fd]) && read_result)
+	read_len = 1;
+	while (!contains_nl(ln_buf[fd]) && read_len)
 	{
-		read_result = read(fd, buffer, BUFFER_SIZE);
-		if (read_result == -1)
+		read_len = read(fd, buffer, BUFFER_SIZE);
+		if (read_len == -1)
 		{
 			free_lines(ln_buf[fd], NULL);
 			return (NULL);
 		}
-		ln_buf[fd] = ft_strjoin(ln_buf[fd], str_trun(filter, buffer, read_result));
+		ln_buf[fd] = ft_strjoin(ln_buf[fd], str_trun(filter, buffer, read_len));
 	}
 	ln_buf[fd] = extract_line(&line, ln_buf[fd]);
 	if (line[0] == 0)
