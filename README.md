@@ -42,6 +42,12 @@ int main(void)
 
 # Algorithm
 
+## Saving State
 Them main difficulty of this project is to save state between the function calls to remember what line was returned previously, and to remember what the overflow bytes were to prepend to the line returned by the next call made by the user. This was done via using a static variable.
 
-After each `read()` call, the program checks whether there is a newline character in the saved line. If there is, the line until (including) the newline is returned and the leftover is saved on the aforementioned static variable. If there isn't, the file is simply read again.
+After each `read()` call, the program checks whether there is a newline character in the saved line. If there is, the line until (including) the newline is returned and the leftover is saved on the aforementioned static variable; if there isn't a newline, the file is simply read again.
+
+## Handling Multiple Files
+Another difficulty was to handle multiple files read simultaneously. To overcome this an array of size 1024 bytes (maximum amount of file descriptors allowed, including default ones) was created to have the file descriptor given by the user to act as an index number for the various leftover characters to be saved.
+
+Another approach to this could be dynamically allocating memory and expanding/shrinking the needed memory. However; this seemed like a less optimal solution as it overcomplicated things a bit, and was also difficult to implement within the restrictions of the norm.
